@@ -1,10 +1,5 @@
 # DebateDraw
-#### Video Demo:  https://youtu.be/aKTD9AJPNPs
 #### Description:
-
-Ali Zain
-Islamabad, Pakistan
-26th December, 2025
 
 DebateDraw is a program which can be used to generate draws for a parlimentary debate competiton of the WSDC format. In this format, 2 teams have to debate on a motion(topic) and are marked by one or more adjudicators (judges). A team can either be on side 'proposition', and speak in favour of the topic, or side 'opposition', speaking against the topic.
 
@@ -30,6 +25,32 @@ This is the main program file for DebateDraw. It contains:
   Finally it formats the draw as a table using `tabulate` with the `pipe` format.
 - `get_random_motion()`: fetches a random motion from the Hugging Face dataset server using two HTTP requests: one to learn the total number of rows, and a second to retrieve a single random row by offset. It returns the `motion` string.
 
+### `project_test.py`
+
+This file contains automated tests written using **pytest** to verify the correctness of the program in `project.py`.
+
+The tests included are:
+
+- **`test_make_draws`**  
+  Ensures that `make_draws()` returns a string and that the generated draw contains valid team and adjudicator names.
+
+- **`test_team_stores_name`**  
+  Confirms that the `Team` class correctly stores the team name when an object is created.
+
+- **`test_adju_stores_name`**  
+  Confirms that the `Adju` class correctly stores the adjudicator name when an object is created.
+
+These tests help ensure that the core functionality of the program works as intended and that the classes behave correctly.
+
+---
+
+## How to Run Tests
+
+To run the tests locally, execute:
+
+```bash
+pytest project_test.py
+```
 ## Design choices and trade-offs
 
 DebateDraw uses objects (`Team` and `Adju`) rather than raw strings to keep the design clean and extensible. Even though the current version only needs names, representing teams and adjudicators as objects makes it easy to add tournament features later, such as tracking wins and points, enforcing institution clashes, adding adjudicator rankings, or generating power-paired rounds.
